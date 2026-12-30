@@ -29,10 +29,13 @@ const wishlist = new WishList();
 function showCarDetails(car) {
     // Reset the content of the make display to car.make
     carMakeP.textContent = car.make;
+
     // Reset the content of the model display to car.model
     carModelP.textContent = car.model;
+
     // Reset the content of the year display to car.year
     carYearP.textContent = car.year;
+
     // Enable the remove button
     removeBtn.disabled = false;
 
@@ -47,16 +50,36 @@ function updateDOMList() {
     // Clear the contents of the ul
     wishlistUl.innerHTML = "";
 
+    // Use Bootstrap 4.5 classes to style cars as interactive buttons and highlight the selected car
+
+    // style the <ul> as a clean Bootstrap list
+    wishlistUl.className = "list-group";
+
     // Iterate over each car in wishlist.list
     wishlist.list.forEach((car) => {
         // For each car, it should create a li
         const li = document.createElement("li");
+
         // that displays the car's make and model
         li.textContent = `${car.make} ${car.model}`;
+
+        // Makes each car look like a clickable button with hover effects
+        li.className = "list-group-item list -group-item-action";
+        li.style.cursor = "pointer";
+
         // Add a click event listener to the li that
         // passes in an inline callback function that
         // calls showCarDetails and passes it the car object
-        li.addEventListener("click", () => showCarDetails(car));
+        li.addEventListener("click", () => {
+            // Remove highlight from all cars, then highlight the clicked car
+            document
+                .querySelectorAll("#wishListContainer li")
+                .forEach((li) => li.classList.remove("active"));
+            li.classList.add("active");
+
+            showCarDetails(car)
+        });
+
         // Append each li to the ul
         wishlistUl.appendChild(li);
     });
