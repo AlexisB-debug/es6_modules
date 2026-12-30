@@ -9,6 +9,14 @@ export class WishList {
     add(make, model, year) {
         const car = new Car(++this.nextId, make, model, year);
         this.list.push(car);
+
+        // keep the wish list sorted alphabetically by make and model
+        // localeCompare() ensures true alphabetical sorting regardless of capitalization
+        this.list.sort((a, b) =>
+            `${a.make} ${a.model}`.localeCompare(`${b.make} ${b.model}`, undefined, {
+                sensitivity: "base",
+            })
+        );
     }
 
     remove(carId) {
